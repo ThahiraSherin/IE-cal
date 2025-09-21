@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income & Expense Tracker</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-center">Income & Expense Tracker</h1>
+
+        
+        <!-- Single Form -->
+        <div class="bg-white p-6 rounded shadow mb-6">
+            <form id="entryForm" onsubmit="handleSubmit(event)" class="space-y-4">
+                <div class="grid gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <input type="text" id="description" required 
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Amount (₹)</label>
+                        <input type="number" id="amount" required min="1" step="any"
+                            class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                
+                <div class="flex justify-center space-x-6">
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="type" value="income" required 
+                            class="form-radio text-green-600">
+                        <span class="ml-2">Income</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="type" value="expense" required 
+                            class="form-radio text-red-600">
+                        <span class="ml-2">Expense</span>
+                    </label>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" 
+                        class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 transition">
+                        Add Entry
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Totals -->
+        <div class="bg-white p-4 rounded shadow mb-6">
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <p class="text-gray-600 text-sm">Total Income</p>
+                    <p class="text-xl font-bold text-green-600" id="totalIncome">₹0</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 text-sm">Total Expenses</p>
+                    <p class="text-xl font-bold text-red-600" id="totalExpenses">₹0</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 text-sm">Balance</p>
+                    <p class="text-xl font-bold" id="balance">₹0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white p-4 rounded shadow mb-6">
+            <div class="flex justify-center space-x-6">
+                <label class="inline-flex items-center">
+                    <input type="radio" name="filter" value="all" checked 
+                        class="form-radio">
+                    <span class="ml-2">All Entries</span>
+                </label>
+                <label class="inline-flex items-center">
+                    <input type="radio" name="filter" value="income" 
+                        class="form-radio">
+                    <span class="ml-2">Income Only</span>
+                </label>
+                <label class="inline-flex items-center">
+                    <input type="radio" name="filter" value="expense" 
+                        class="form-radio">
+                    <span class="ml-2">Expense Only</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Entries List -->
+        <div id="entriesList" class="space-y-3"></div>
+    </div>
+
+    <script src="cal.js"></script>
+</body>
+</html>
